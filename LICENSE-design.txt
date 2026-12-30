@@ -1,0 +1,17 @@
+BiAnki design files
+Copyright (c) 2026 Paolo Bifulco
+
+The BiAnki 3D models (3MF, STL and STEP), wiring diagram, parts list and build
+instructions are licensed under the Creative Commons Attribution-NonCommercial
+4.0 International License (CC BY-NC 4.0).
+
+Summary: https://creativecommons.org/licenses/by-nc/4.0/
+Full license text: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+In short, you can make, share and change them for noncommercial purposes if you
+credit Paolo Bifulco, link to the license and say what you changed. For
+commercial use, including selling the files or remotes made from them, ask first.
+This summary doesn't replace the license itself.
+
+The firmware and website code are licensed separately, under the MIT License.
+three.min.js is by the three.js authors and has its own MIT License.

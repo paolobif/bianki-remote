@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" data-look="canvas">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BiAnki remote</title>
+<meta name="claude:search" content="Project website for BiAnki, free to build with open-source code: a two-button handlebar remote for Anki flashcards. Minimal retro landing page with a large 3D model you can take apart, downloads for the print files and firmware, a parts checklist with shop links, nine assembly steps, wiring, and a view of it on a road handlebar. Maker build guide.">
+<meta name="description" content="BiAnki is a free-to-build, two-button Anki remote for your stationary bike.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Courier+Prime:wght@400;700&family=Caprasimo&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Color schemes: change data-look on <html> to pick one. */
+:root{--bg:#eee5d0;--ink:#29241d;--soft:#655c4d;--acc:#bb3d12;--on:#fff;--stage:#e2d6bb;--line:#29241d2e}
+:root[data-look=white]{--bg:#fff;--ink:#161616;--soft:#5c5c5c;--acc:#c8102e;--on:#fff;--stage:#f1f1ef;--line:#16161622}
+:root[data-look=seventies]{--bg:#f6e6bf;--ink:#3b2314;--soft:#6d4f38;--acc:#17625e;--on:#fff;--stage:#eed59a;--line:#3b231433}
+:root[data-look=pink]{--bg:#ffbfd8;--ink:#2b0a1a;--soft:#6d3b52;--acc:#2346d6;--on:#fff;--stage:#ffd9e7;--line:#2b0a1a2e}
+:root{--hf:"Space Grotesk",system-ui,sans-serif;--bf:var(--hf);--hw:500;--hs:-.03em}
+:root[data-font=typewriter]{--hf:"Courier Prime","Courier New",monospace;--hw:700;--hs:-.04em}
+:root[data-font=groovy]{--hf:Caprasimo,"Cooper Black",serif;--bf:"DM Sans",system-ui,sans-serif;--hw:400;--hs:-.01em}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:12px;background:var(--bg)}
+body{margin:0;color-scheme:light;background:var(--bg);color:var(--ink);font:17px/1.5 var(--bf);overflow-x:clip;}
+section,footer,header{padding:clamp(44px,7vw,92px) max(5vw,16px)}.in{max-width:1080px;margin:auto}section,footer{border-top:1px solid var(--line)}
+h1,h2,h3,p,ul,ol{margin:0}h1,h2,nav b{font-family:var(--hf);font-weight:var(--hw)!important;letter-spacing:var(--hs)}h1,h2{line-height:1.05}h1{font-size:clamp(40px,7vw,52px)}h2{font-size:clamp(28px,4vw,38px);margin-bottom:26px}h3{font-size:17px}
+ul,ol{list-style:none;padding:0}a{color:var(--acc)}p{max-width:60ch}
+.btn,button{font:inherit;font-weight:500;min-height:46px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;padding:9px 22px;border-radius:99px;background:var(--acc);color:var(--on);text-decoration:none}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;list-style:none;font-weight:500}summary::-webkit-details-marker{display:none}summary::before{content:"+";font-size:22px;line-height:1;width:16px;color:var(--acc)}[open]>summary::before{content:"–"}
+details>:not(summary){color:var(--soft);padding:0 0 14px 26px}
+canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding-top:0!important;padding-bottom:28px!important}
+nav{display:flex;gap:4px 24px;align-items:center;padding:14px 0}nav b{font-size:20px;font-weight:700;margin-right:auto}nav a{color:var(--ink);text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
+.top{text-align:center}.top p{margin:12px auto 0;font-size:19px;color:var(--soft)}
+.stage{position:relative}.top .stage{height:clamp(330px,56vh,560px)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:center;font-size:15px}.ctl label{display:flex;gap:12px;align-items:center}input[type=range]{accent-color:var(--acc);width:170px;height:44px}
+.sw{display:flex}.sw button{width:44px;min-height:44px;border:0;background:none;padding:12px}.sw i{display:block;width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}.sw [aria-pressed=true] i{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+.tags{--tb:var(--bg);position:absolute;inset:0;pointer-events:none;text-align:left}.tags svg{position:absolute;inset:0;width:100%;height:100%}.tags line{stroke:var(--ink);stroke-width:1.2}.tags circle{fill:var(--ink);stroke:var(--tb);stroke-width:2}
+.tags .t{position:absolute;top:0;left:0;min-height:44px;display:grid;align-content:center;color:var(--ink);text-decoration:none;font-weight:500;font-size:16px;line-height:1.2;white-space:nowrap}.tags a.t{pointer-events:auto}.tags small{font-weight:400;font-size:13px}.tags a small{color:var(--acc);text-decoration:underline}.tags a:hover small{text-decoration-thickness:2px}.tags [hidden]{display:none}
+.tags em,.tags i{font-style:normal}.tags i{display:inline-block}#atags{--tb:var(--stage)}
+.band70{display:none}[data-look=seventies] .band70{display:block;height:36px;background:linear-gradient(#c8501e 0 33.3%,#e3a02b 0 66.6%,#17625e 0)}
+@media(max-width:520px){.tags .t{font-size:14px}.tags em{display:none}.tags i::first-letter{text-transform:uppercase}nav{gap:4px 16px;font-size:16px}}
+</style>
+<header><div class="in">
+<nav aria-label="Sections"><b>BiAnki</b><a href="#files">Files</a><a href="#parts">Parts</a><a href="#build">Build</a></nav>
+<div class="top">
+<div class="stage"><canvas id="hero" role="img" aria-label="3D model of the BiAnki remote: a small case with sloped sides, two square keys on top and a hook on each side. Take it apart with the slider to see each part labelled with a link."></canvas><div class="tags" id="tags"></div></div>
+<div class="ctl"><label for="ex">Take it apart <input type="range" id="ex" min="0" max="100" value="0"></label><div class="sw" id="cols" role="group" aria-label="Case color"></div></div>
+<h1 id="hl" style="margin-top:26px">Anki on your bike</h1>
+<p id="sub">A two-button remote for stationary bikes. Free to build.</p>
+</div></div></header>
+<div class="band70" aria-hidden="true"></div>
+
+<style>#ride-stage{background:var(--stage);border-radius:16px;height:clamp(320px,50vw,520px)}#rtags{--tb:var(--stage)}</style>
+<section id="where"><div class="in"><h2>Right under your thumb</h2><div class="stage" id="ride-stage"><canvas id="ride" role="img" aria-label="3D model of the remote strapped to the inside of the right brake hood on a road handlebar, where the thumb rests"></canvas><div class="tags" id="rtags" data-pad="14"></div></div></div></section>
+
+<style>
+.use{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px;align-items:start}
+.card{border:1.5px solid var(--ink);border-radius:16px;padding:24px;display:grid;gap:16px}.face{min-height:130px;display:grid;place-content:center;text-align:center;gap:8px}.face strong{font-size:26px;font-weight:500;line-height:1.2}.face span{font-size:18px;min-height:27px;color:var(--acc)}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:12px}.keys button{border:0;border-radius:10px;background:var(--stage);color:var(--ink);min-height:84px;font-size:19px;box-shadow:0 6px 0 var(--line);touch-action:manipulation;user-select:none;-webkit-user-select:none}.keys button:active{transform:translateY(4px);box-shadow:0 2px 0 var(--line)}#good{background:var(--acc);color:var(--on)}
+#msg{min-height:25px;font-size:15px;text-align:center;color:var(--soft)}
+.li>*{border-top:1px solid var(--line)}.li>:last-child{border-bottom:1px solid var(--line)}
+@media(max-width:760px){.use{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="use"><div class="in"><h2>Try it</h2>
+<div class="use">
+<div class="card"><div class="face"><strong id="q"></strong><span id="a"></span></div><div class="keys"><button id="again" type="button">Again</button><button id="good" type="button">Good</button></div><div id="msg" role="status">Press Good to show the answer.</div></div>
+<div class="li">
+<details><summary>What the buttons send</summary><p>Good sends Space: once to show the answer, again to mark it Good. Again sends 1. Hold Again for about a second to undo.</p></details>
+<details><summary>Connecting</summary><p>It works as a small keyboard, so there’s nothing to install. Plug in USB-C, or pair with “XIAO-Anki” over Bluetooth.</p></details>
+<details><summary>Sleep and wake</summary><p>It sleeps after 20 minutes without a press. Either button wakes it, and that press won’t answer a card.</p></details>
+<details><summary>Status light</summary><p>Steady blinking: nothing connected. One blip every 2 seconds: Bluetooth. Two blips: USB. You’ll only see it if your case lets light through.</p></details>
+<details><summary>Windows and Android</summary><p>Undo is set up for Mac, iPhone and iPad. In <code>main.cpp</code>, change <code>MOD_CMD</code> from <code>0x08</code> to <code>0x01</code> to send Ctrl+Z.</p></details>
+</div></div>
+<p style="margin-top:26px"><strong>Stationary bikes and trainers only.</strong> Don’t review cards while riding on the road.</p>
+</div></section>
+
+<style>.fl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 20px;align-items:center;min-height:50px;padding:8px 0;border-top:1px solid var(--line)}.fl li a{padding:10px 0}#dn{min-height:26px;font-size:15px;color:var(--soft);padding:8px 0 0}.pick{padding-left:0!important}.pick h3{color:var(--ink)}</style>
+<section id="files"><div class="in"><h2>Files</h2>
+<div id="dls"><a class="btn" href="files/BiAnki_everything.zip" download>Download everything</a>
+<p id="dn" role="status"></p><details><summary>Pick one file</summary><ul class="fl pick" id="fl"></ul></details></div></div></section>
+
+<style>.pt>li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:0 12px;align-items:start}.pt .bx{display:grid;place-items:center;width:44px;height:44px;cursor:pointer}.pt input{appearance:none;width:24px;height:24px;margin:0;border:1.5px solid var(--ink);border-radius:5px;display:grid;place-items:center;cursor:pointer}.pt input:checked{background:var(--acc);border-color:var(--acc)}.pt input:checked::after{content:"";width:7px;height:12px;border:solid var(--on);border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg)}.pt .got summary{color:var(--soft)}.pt .got summary span{text-decoration:line-through}.pc{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;margin:-14px 0 12px;color:var(--soft)}.pc button{border:0;background:none;color:var(--acc);text-decoration:underline;padding:0;min-height:44px}.pc [hidden]{display:none}.pt .go{padding:10px 0;text-align:right}@media(max-width:520px){.pt>li{grid-template-columns:44px minmax(0,1fr);gap:0 6px}.pt .go{grid-column:2;text-align:left;padding:0 0 12px 26px}}</style>
+<section id="parts"><div class="in"><h2>Parts</h2><div class="pc"><span id="pn" role="status"></span><button type="button" id="pclear">Clear</button><a href="files/BiAnki_parts_list.csv" download>Get it as a spreadsheet</a><span id="dn2" role="status"></span></div><ul class="pt li" id="pt"></ul>
+<details style="margin-top:14px"><summary>Tools and buying notes</summary><p>You’ll need a 3D printer or print service, a soldering iron and solder, wire cutters and a small hex key. We don’t earn anything from these links. Check stock and price before you order.</p></details></div></section>
+
+<style>
+.bw{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:44px}.bw .stage{background:var(--stage);border-radius:16px;height:clamp(300px,40vw,460px);position:sticky;top:16px}
+.st>li{border-top:1px solid var(--line)}.st>li>button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;min-height:48px;padding:11px 0;font-weight:500;color:var(--soft)}.st [aria-expanded=true]{color:var(--ink)!important;font-size:20px}.st>li>button:focus-visible{outline:3px solid var(--acc)}.st>li>div{padding-bottom:10px}.st [aria-expanded=false]+div{display:none}
+.nx{display:flex;gap:10px;margin-top:14px}.nx button{border:1.5px solid var(--ink);border-radius:99px;background:none;color:var(--ink);padding:6px 20px}
+@media(max-width:820px){.bw{grid-template-columns:minmax(0,1fr);gap:16px}.bw .stage{height:300px;position:relative;top:0}}
+</style>
+<section id="build"><div class="in"><h2>Build</h2>
+<div class="bw"><div><div class="stage"><canvas id="asm" role="img" aria-label="3D model that shows the current assembly step"></canvas><div class="tags" id="atags" data-pad="14"></div></div></div><div><ol class="st" id="st"></ol><div class="nx"><button id="prev" type="button">Back</button><button id="next" type="button">Next</button></div></div></div></div></section>
+
+<style>.wr{background:#fff;border-radius:16px;overflow-x:auto;border:1px solid var(--line);margin-bottom:12px;padding:0!important}.wr svg{display:block;width:100%;min-width:760px;height:auto}</style>
+<section id="wiring"><div class="in"><h2>Wiring</h2>
+<div class="wr" tabindex="0" role="region" aria-label="Wiring diagram. Good button to D10, Again button to D9, the other pin of both switches to GND. Optional battery on the back: red to BAT plus, black to BAT minus."><svg role="img" aria-label="Good button to D10, Again button to D9, other pin of both buttons to GND. Optional battery: red to BAT plus, black to BAT minus." xmlns="http://www.w3.org/2000/svg" viewBox="30 105 1340 590"><rect width="1400" height="1010" fill="white"/><text x="40" y="55" font-size="34" text-anchor="start" fill="#1d2733" font-weight="bold">BiAnki remote: where to solder</text><text x="40" y="90" font-size="20" text-anchor="start" fill="#55606d" font-weight="normal">XIAO ESP32-S3 with two 2-pin mechanical switches. Not to scale.</text><rect x="60" y="170" width="280" height="450" rx="22" fill="#e3efe8" stroke="#1d2733" stroke-width="3" /><rect x="140" y="140" width="120" height="60" rx="10" fill="#c3c9cf" stroke="#1d2733" stroke-width="2" /><text x="200" y="178" font-size="18" text-anchor="middle" fill="#1d2733" font-weight="bold">USB-C</text><text x="200" y="245" font-size="18" text-anchor="middle" fill="#55606d" font-weight="bold">FRONT</text><rect x="145" y="310" width="110" height="110" rx="10" fill="#cfd6dc" stroke="#1d2733" stroke-width="2" /><text x="200" y="372" font-size="18" text-anchor="middle" fill="#1d2733" font-weight="bold">XIAO S3</text><polyline points="340,285 405,285 405,145 885,145 885,600 780,600" fill="none" stroke="#333333" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><polyline points="780,330 885,330" fill="none" stroke="#333333" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><circle cx="885" cy="330" r="8" fill="#333333" stroke="#1d2733" stroke-width="2"/><polyline points="340,395 480,395 480,330 700,330" fill="none" stroke="#1f8a4c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><polyline points="340,450 480,450 480,600 700,600" fill="none" stroke="#d9730d" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><circle cx="60" cy="230" r="12" fill="#e8c766" stroke="#1d2733" stroke-width="2"/><text x="82" y="237" font-size="20" text-anchor="start" fill="#1d2733" font-weight="normal">D0</text><circle cx="340" cy="230" r="12" fill="#e8c766" stroke="#1d2733" stroke-width="2"/><text x="318" y="237" font-size="20" text-anchor="end" fill="#1d2733" font-weight="normal">5V</text><circle cx="60" cy="285" r="12" fill="#e8c766" stroke="#1d2733" stroke-width="2"/><text x="82" y="292" font-size="20" text-anchor="start" fill="#1d2733" font-weight="normal">D1</text><circle cx="340" cy="285" r="12" fill="#333333" stroke="#1d2733" stroke-width="2"/><text x="318" y="292" font-size="20" text-anchor="end" fill="#1d2733" font-weight="bold">GND</text><circle cx="60" cy="340" r="12" fill="#e8c766" stroke="#1d2733" stroke-width="2"/><text x="82" y="347" font-size="20" text-anchor="start" fill="#1d2733" font-weight="normal">D2</text><circle cx="340" cy="340" r="12" fill="#e8c766" stroke="#1d2733" stroke-width="2"/><text x="318" y="347" font-size="20" text-anchor="end" fill="#1d2733" font-weight="normal">3V3</text><circle cx="60" cy="395" r="12" fill="#e8c766" stroke="#1d2733" stroke-width="2"/><text x="82" y="402" font-size="20" text-anchor="start" fill="#1d2733" font-weight="normal">D3</text><circle cx="340" cy="395" r="12" fill="#1f8a4c" stroke="#1d2733" stroke-width="2"/><text x="318" y="402" font-size="20" text-anchor="end" fill="#1d2733" font-weight="bold">D10</text><circle cx="60" cy="450" r="12" fill="#e8c766" stroke="#1d2733" stroke-width="2"/><text x="82" y="457" font-size="20" text-anchor="start" fill="#1d2733" font-weight="normal">D4</text><circle cx="340" cy="450" r="12" fill="#d9730d" stroke="#1d2733" stroke-width="2"/><text x="318" y="457" font-size="20" text-anchor="end" fill="#1d2733" font-weight="bold">D9</text><circle cx="60" cy="505" r="12" fill="#e8c766" stroke="#1d2733" stroke-width="2"/><text x="82" y="512" font-size="20" text-anchor="start" fill="#1d2733" font-weight="normal">D5</text><circle cx="340" cy="505" r="12" fill="#e8c766" stroke="#1d2733" stroke-width="2"/><text x="318" y="512" font-size="20" text-anchor="end" fill="#1d2733" font-weight="normal">D8</text><circle cx="60" cy="560" r="12" fill="#e8c766" stroke="#1d2733" stroke-width="2"/><text x="82" y="567" font-size="20" text-anchor="start" fill="#1d2733" font-weight="normal">D6</text><circle cx="340" cy="560" r="12" fill="#e8c766" stroke="#1d2733" stroke-width="2"/><text x="318" y="567" font-size="20" text-anchor="end" fill="#1d2733" font-weight="normal">D7</text><rect x="650" y="255" width="180" height="150" rx="10" fill="none" stroke="#1d2733" stroke-width="3" /><circle cx="700" cy="330" r="12" fill="#1f8a4c" stroke="#1d2733" stroke-width="2"/><circle cx="780" cy="330" r="12" fill="#333333" stroke="#1d2733" stroke-width="2"/><circle cx="740" cy="298" r="20" fill="#dfe3e8" stroke="#1d2733" stroke-width="2"/><text x="740" y="385" font-size="20" text-anchor="middle" fill="#1d2733" font-weight="bold">GOOD button</text><rect x="650" y="525" width="180" height="150" rx="10" fill="none" stroke="#1d2733" stroke-width="3" /><circle cx="700" cy="600" r="12" fill="#d9730d" stroke="#1d2733" stroke-width="2"/><circle cx="780" cy="600" r="12" fill="#333333" stroke="#1d2733" stroke-width="2"/><circle cx="740" cy="568" r="20" fill="#dfe3e8" stroke="#1d2733" stroke-width="2"/><text x="740" y="655" font-size="20" text-anchor="middle" fill="#1d2733" font-weight="bold">AGAIN button</text><text x="410" y="382" font-size="22" text-anchor="middle" fill="#1f8a4c" font-weight="bold">D10</text><text x="410" y="480" font-size="22" text-anchor="middle" fill="#d9730d" font-weight="bold">D9</text><text x="645" y="130" font-size="20" text-anchor="middle" fill="#333333" font-weight="bold">GND: one shared wire to both switches</text><rect x="960" y="120" width="400" height="520" rx="14" fill="#fafafa" stroke="#9aa4af" stroke-width="2" stroke-dasharray="9 7"/><text x="1160" y="155" font-size="19" text-anchor="middle" fill="#1d2733" font-weight="bold">Optional battery: BACK of board</text><rect x="1060" y="205" width="200" height="250" rx="18" fill="#e3efe8" stroke="#1d2733" stroke-width="3" /><rect x="1115" y="182" width="90" height="44" rx="10" fill="#c3c9cf" stroke="#1d2733" stroke-width="2" /><text x="1160" y="211" font-size="15" text-anchor="middle" fill="#1d2733" font-weight="bold">USB-C</text><polyline points="1160,290 1310,290 1310,570 1250,570" fill="none" stroke="#333333" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><polyline points="1160,370 1285,370 1285,530 1250,530" fill="none" stroke="#c62828" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><circle cx="1160" cy="290" r="13" fill="#333333" stroke="#1d2733" stroke-width="2"/><text x="1138" y="297" font-size="20" text-anchor="end" fill="#1d2733" font-weight="bold">BAT−</text><circle cx="1160" cy="370" r="13" fill="#c62828" stroke="#1d2733" stroke-width="2"/><text x="1138" y="377" font-size="20" text-anchor="end" fill="#1d2733" font-weight="bold">BAT+</text><rect x="1030" y="505" width="220" height="90" rx="10" fill="#dfe3e8" stroke="#1d2733" stroke-width="2" /><text x="1140" y="545" font-size="20" text-anchor="middle" fill="#1d2733" font-weight="bold">3.7 V LiPo</text><text x="1140" y="572" font-size="18" text-anchor="middle" fill="#1d2733" font-weight="normal">100 mAh</text><text x="1160" y="625" font-size="16" text-anchor="middle" fill="#c62828" font-weight="bold">Match the + and − printed on the board</text><circle cx="56" cy="783" r="9" fill="#1f8a4c" stroke="#1d2733" stroke-width="2"/><text x="80" y="790" font-size="20" text-anchor="start" fill="#1d2733" font-weight="normal">GOOD button, either pin</text><text x="400" y="790" font-size="20" text-anchor="start" fill="#1d2733" font-weight="bold">→  D10</text><text x="520" y="790" font-size="20" text-anchor="start" fill="#55606d" font-weight="normal">GOOD_PIN in the code (GPIO9): Space</text><circle cx="56" cy="821" r="9" fill="#d9730d" stroke="#1d2733" stroke-width="2"/><text x="80" y="828" font-size="20" text-anchor="start" fill="#1d2733" font-weight="normal">AGAIN button, either pin</text><text x="400" y="828" font-size="20" text-anchor="start" fill="#1d2733" font-weight="bold">→  D9</text><text x="520" y="828" font-size="20" text-anchor="start" fill="#55606d" font-weight="normal">BAD_PIN in the code (GPIO8): 1, or hold for undo</text><circle cx="56" cy="859" r="9" fill="#333333" stroke="#1d2733" stroke-width="2"/><text x="80" y="866" font-size="20" text-anchor="start" fill="#1d2733" font-weight="normal">Other pin of both buttons</text><text x="400" y="866" font-size="20" text-anchor="start" fill="#1d2733" font-weight="bold">→  GND</text><text x="520" y="866" font-size="20" text-anchor="start" fill="#55606d" font-weight="normal">shared ground, no resistors needed</text><rect x="40" y="925" width="1320" height="62" rx="10" fill="#e8f3ec" stroke="#1f8a4c" stroke-width="2" /><text x="700" y="963" font-size="17" text-anchor="middle" fill="#1d2733" font-weight="bold">Pins match the bt_remote firmware. It works over USB-C or Bluetooth, and any button press wakes it from sleep.</text></svg></div>
+<p>Switches work either way round, with no resistors.</p>
+<details><summary>Adding a battery? Read this first</summary><p>Solder it last with USB unplugged, and don’t let its two wires touch. Match the plus and minus printed on the board. Don’t use a battery that’s swollen, dented or punctured, and don’t leave it charging unattended.</p></details></div></section>
+
+<footer><div class="in"><p><strong>New version, not test-printed yet.</strong> Print the lid first and check that your switches click in.</p>
+<p style="margin-top:12px"><strong>Free to build and remix, not to sell.</strong> Design files: <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>. Code: <a href="https://opensource.org/license/mit" target="_blank" rel="noopener">MIT</a>.</p>
+<details style="margin-top:10px"><summary>What the licenses mean</summary><p>You can make, share and change the design files for noncommercial use if you credit Paolo Bifulco, link to the license and say what you changed. Ask first before selling the files or remotes made from them. The firmware and website code are open source under MIT, which also allows commercial use if you keep the copyright notice.</p></details>
+<details style="margin-top:10px"><summary>About BiAnki</summary><p>Designed by Paolo Bifulco. BiAnki is an independent project and isn’t affiliated with Anki or with any shop linked here.</p></details></div></footer>
+
+<script src="three.min.js"></script>
+<script src="models.js"></script>
+<script>{
+const $=i=>document.getElementById(i);
+/* ---------- files ---------- */
+const FILES=[
+['BiAnki_remote_PETG.3mf','Print file (3MF)','Ready for Bambu Studio, OrcaSlicer or PrusaSlicer.'],
+['BiAnki_tray.stl','Tray (STL)','Print flat side down.'],
+['BiAnki_lid.stl','Lid (STL)','Print flat side down, 0.12 mm layers.'],
+['BiAnki_remote.step','Editable model (STEP)','For Onshape, Fusion or FreeCAD.'],
+['BiAnki_firmware.zip','Firmware','PlatformIO project for the XIAO ESP32-S3.'],
+['BiAnki_parts_list.csv','Parts list (CSV)','Opens in Excel, Numbers or Google Sheets.'],
+['BiAnki_wiring_diagram.png','Wiring diagram (PNG)','Keep it beside you while you solder.']];
+$('fl').innerHTML=FILES.map(([f,n,d])=>`<li><div><h3>${n}</h3>${d}</div><a href="files/${f}" download aria-label="Download ${n}">Download</a></li>`).join('');
+/* On claude.ai the page can't start a download itself, so it asks the viewer's app. Anywhere else the plain links work. */
+const hosted=!!(window.claude&&window.claude.use),dlp=hosted?window.claude.use('downloads').catch(()=>null):null;
+document.addEventListener('click',async e=>{
+  const a=e.target.closest('a[download]');if(!a||!hosted)return;e.preventDefault();const note=$(a.closest('#parts')?'dn2':'dn');
+  const f=a.getAttribute('href'),n=f.split('/').pop();note.textContent='Getting '+n+'…';
+  try{const d=await dlp;if(!d){note.textContent='Downloads aren’t available in this preview. They work on the public site.';return}
+    const r=await fetch(f);if(!r.ok)throw 0;const b=await r.blob();
+    await d.save({filename:n,data:b});note.textContent=n+' saved.'}
+  catch(x){note.textContent=n+' wasn’t saved. If it keeps failing here, it will work from the public site.'}
+});
+/* ---------- parts ---------- */
+const PARTS=[
+['board','1 × Seeed Studio XIAO ESP32-S3','Get the plain board without pins soldered on. It should come with a small antenna, which you need for Bluetooth.',[['RobotShop','https://www.robotshop.com/products/seeed-studio-xiao-esp32s3-2x-7-pin-header-unsoldered-w-antenna'],['Seeed Studio','https://www.seeedstudio.com/Seeed-Studio-XIAO-c-2428.html']]],
+['switches','2 × low-profile key switches','Kailh Choc style with two metal pins, for a 13.8 mm opening. Standard-height Cherry MX switches are a different size.',[['Adafruit, pack of 10','https://www.adafruit.com/product/5113']]],
+['keycaps','2 × keycaps for Choc switches','Up to 17.5 × 16.6 mm. MX keycaps don’t fit these switches.',[['Adafruit, black','https://www.adafruit.com/product/5111'],['Adafruit, white','https://www.adafruit.com/product/5737']]],
+['screws','2 × M2 × 12 mm screws and M2 nuts','Socket or button head. The nuts are 4 mm across the flats.',[['Bambu Lab, screws','https://us.store.bambulab.com/products/m2-socket-head-cap-machine-screws-shcs'],['Screw and nut kit','https://hackster.io/products/buy/73755']]],
+['ring','1 × rubber ring','It wraps around the shifter hood and catches both side hooks. Bike computer mount bands are a good place to start. Try the fit on your own hood.',[['Garmin mount bands','https://www.sigmasports.com/item/Garmin/Quarter-Turn-Bike-Mount-Bands/18UQ']]],
+['petg','About 15 g of PETG','PETG copes better than PLA with sweat and a warm room.',[]],
+['wire','Thin hook-up wire','Around 28 to 30 AWG, in three colors if you can. You need about 30 cm.',[]],
+['cable','USB-C cable that carries data','For loading the firmware, and for riding with a cable. Some charging cables only carry power.',[]],
+['battery','Optional: 3.7 V 100 mAh LiPo battery','Only for riding without a cable. It measures 31 × 11.5 × 3.8 mm.',[['Adafruit','https://www.adafruit.com/product/1570']]]];
+$('pt').innerHTML=PARTS.map(([k,n,d,l])=>`<li><label class="bx"><input type="checkbox" id="got-${k}" data-k="${k}" aria-label="Got it: ${n}"></label><details><summary><span>${n}</span></summary><p>${d}</p></details>${l.length?`<div class="go">${l.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join(' &nbsp; ')}</div>`:''}</li>`).join('');
+/* ticks are kept in this browser only */
+let got=[];try{const g=JSON.parse(localStorage.getItem('bianki-parts')||'[]');if(Array.isArray(g))got=g}catch(e){}
+const tally=()=>{const need=PARTS.filter(p=>p[0]!=='battery');$('pn').textContent=need.filter(p=>got.includes(p[0])).length+' of '+need.length+' ready, plus the optional battery';$('pclear').hidden=!got.length;
+  $('pt').querySelectorAll('input').forEach(c=>{c.checked=got.includes(c.dataset.k);c.closest('li').classList.toggle('got',c.checked)});try{localStorage.setItem('bianki-parts',JSON.stringify(got))}catch(e){}};
+$('pt').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;got=got.filter(x=>x!==k);if(e.target.checked)got.push(k);tally()});$('pclear').onclick=()=>{got=[];tally()};tally();
+/* ---------- demo card ---------- */
+const DECK=[['Which valve sits between the left atrium and left ventricle?','The mitral valve'],['What does FTP stand for in cycling?','Functional threshold power'],['Capital of Australia?','Canberra'],['Swahili for “water”?','Maji']];
+let ci=0,open=false,last=null,held=0,fired=false;
+const card=()=>{$('q').textContent=DECK[ci][0];$('a').textContent=open?DECK[ci][1]:''},say=t=>$('msg').textContent=t;
+const answer=w=>{last=ci;ci=(ci+1)%DECK.length;open=false;card();say(w)};
+$('good').onclick=()=>{if(!open){open=true;card();say('Now press Good or Again.')}else answer('Space: marked Good.')};
+const undo=()=>{if(last===null)say('Nothing to undo yet.');else{ci=last;last=null;open=true;card();say('Undo: back to your last card.')}};
+const g=$('again'),dn=()=>{fired=false;clearTimeout(held);held=setTimeout(()=>{fired=true;undo()},800)},upp=()=>clearTimeout(held);
+g.addEventListener('pointerdown',dn);['pointerup','pointerleave','pointercancel'].forEach(x=>g.addEventListener(x,upp));
+g.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)dn()});g.addEventListener('keyup',upp);g.addEventListener('contextmenu',e=>e.preventDefault());
+g.onclick=()=>{if(fired){fired=false;return}if(!open)say('Show the answer first, with Good.');else answer('1: marked Again. You’ll see it again soon.')};
+card();
+/* ---------- steps: which parts show, and how far each is moved (mm) ---------- */
+const STEPS=[
+['Print the tray and lid','<p>Both flat side down, in PETG.</p><details><summary>More</summary><p>The 3MF already has the settings: 4 walls and 40% infill. It shouldn’t need supports. Print both halves from this version, because they won’t line up with an older one.</p></details>',{tray:[0,0,0],lid:[0,0,20]},[.7,1.0]],
+['Load the firmware','<p>Open it in PlatformIO, plug in the board and press Upload.</p><details><summary>More</summary><p>Install VS Code with the PlatformIO extension, then unzip the firmware and open its folder. If the board isn’t found, hold its BOOT button while you plug it in, then let go.</p></details>',{board:[0,0,0]},[.7,.9]],
+['Click in the switches','<p>Push them in from the top until they sit flat.</p><details><summary>More</summary><p>Turn them so the metal pins are easy to reach from below.</p></details>',{lid:[0,0,0],sw:[0,0,14]},[.7,1.0]],
+['Solder three connections','<p>With USB unplugged: Good to D10, Again to D9, the other pins to GND. <a href="#wiring">See the wiring</a></p><details><summary>More</summary><p>Join the two pins that are left and run them to GND together. Keep the wires just long enough to open the case.</p></details>',{lid:[0,0,16],sw:[0,0,16],board:[0,0,0]},[.7,2.0]],
+['Test it','<p>In a text editor, Good types a space and Again types a 1.</p><details><summary>More</summary><p>If nothing happens, check that no solder touches two pads, then check the GND wire.</p></details>',{lid:[0,0,10],sw:[0,0,10],cap:[0,0,10],board:[0,0,0]},[.7,1.0]],
+['Fit the board','<p>Slide the USB-C socket into its opening.</p><details><summary>More</summary><p>The board rests against the small stop. For Bluetooth, press the antenna onto its connector and lay it flat, away from the switch pins. A battery goes behind the board, clear of the screw posts and any sharp solder joints.</p></details>',{tray:[0,0,0],board:[7,0,14],batt:[0,0,14]},[.7,.8]],
+['Slide the lid on','<p>Lower it slightly towards the screw end, then slide it towards the USB end. Don’t force it.</p><details><summary>More</summary><p>Start about a millimeter off. Both clips should catch and the screw holes should line up. If it won’t close, look for a trapped wire.</p></details>',{tray:[0,0,0],board:[0,0,0],lid:[5,0,12],sw:[5,0,12]},[.5,1.15]],
+['Add screws and keycaps','<p>Nuts go in underneath, screws in from the top. Stop when they’re snug.</p><details><summary>More</summary><p>M2 screws strip plastic easily. The keycaps press straight on.</p></details>',{tray:[0,0,0],lid:[0,0,0],sw:[0,0,0],cap:[0,0,12],screw:[0,0,16],nut:[0,0,-10]},[.7,1.1]],
+['Strap it on','<p>Flat against the inside of the hood, under your thumb. Keep the ring and cable clear of the brake lever and its cables.</p><details><summary>More</summary><p>With your right hand on the hood, your fingers reach the lever and your thumb rests on the inside, facing the stem. Hook the ring on one side, wrap it around the hood and hook the other side. Check that the remote doesn’t slip when you press it.</p></details>',{tray:[0,0,0],lid:[0,0,0],sw:[0,0,0],cap:[0,0,0],screw:[0,0,0],nut:[0,0,0]},[-.72,1.02]]];
+$('st').innerHTML=STEPS.map((s,i)=>`<li><button type="button" id="s${i}" aria-expanded="${!i}">${i+1}. ${s[0]}</button><div>${s[1]}</div></li>`).join('');
+/* ---------- 3D ---------- */
+const LOOKS={canvas:['Canvas','#d2521f','#f3ead7','#f3ead7'],white:['White','#dcdbd6','#c8102e','#2b2b2b'],seventies:['Seventies','#1f7a75','#e3a02b','#f6ead0'],pink:['Pink','#2f55e0','#fbf6f3','#fbf6f3']};
+const root=document.documentElement;
+const FONTS={clean:'Clean',typewriter:'Typewriter',groovy:'Groovy'};
+const WORDS={bike:['On your bike','Anki on your bike','A two-button remote for stationary bikes. Free to build.'],two:['Two buttons','Two buttons. That’s it.','A free-to-build Anki remote for stationary bikes.'],spin:['Spin','Study while you spin','The Anki remote you build yourself, for stationary bikes.']};
+const pref={color:'canvas',font:'clean',words:'bike'};if($('pcolor'))try{const l=JSON.parse(localStorage.getItem('bianki-look2')||'{}');for(const [k,o] of [['color',LOOKS],['font',FONTS],['words',WORDS]])if(Object.hasOwn(o,l[k]))pref[k]=l[k]}catch(e){}
+let look=pref.color;root.dataset.look=look;
+const BLUE=LOOKS[look][1],COLS=[['Orange','#d2521f'],['Light gray','#dcdbd6'],['Teal','#1f7a75'],['Cobalt','#2f55e0'],['Black','#2b2b2b']];
+$('cols').innerHTML=COLS.map(([n,c],i)=>`<button type="button" title="${n}" aria-label="${n}" aria-pressed="${c===BLUE}" data-c="${c}"><i style="background:${c}"></i></button>`).join('');
+const PLACE={tray:[[0,0,0]],lid:[[0,0,0]],sw:[[-7,0,16.6],[13,0,16.6]],cap:[[-7,0,20.6],[13,0,20.6]],board:[[-1.1,0,1.6]],batt:[[9.6,0,1.5]],screw:[[23.3,-8.4,12],[23.3,8.4,12]],nut:[[23.3,-8.4,0],[23.3,8.4,0]]};
+const MAT={sw:'#d9d3cf',cap:'#fbf6f3',board:'#2f8a5b',batt:'#b9bec4',screw:'#c4c8cc',nut:'#c4c8cc'};
+const EX={tray:0,board:11,batt:11,lid:24,sw:36,cap:46,screw:46,nut:-13};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let views=[],cur=0;
+if(window.THREE&&window.BIANKI_MODELS)try{
+  const raw=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),geo={};
+  for(const k in BIANKI_MODELS){const [p,n]=BIANKI_MODELS[k],P=new Int16Array(raw(p).buffer),N=new Int8Array(raw(n).buffer),b=new THREE.BufferGeometry();b.setAttribute('position',new THREE.BufferAttribute(Float32Array.from(P,v=>v/100),3));b.setAttribute('normal',new THREE.BufferAttribute(Float32Array.from(N,v=>v/127),3));geo[k]=b}
+  const make=(cv,yaw,pitch,dist)=>{
+    const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.outputEncoding=THREE.sRGBEncoding;
+    const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,1,1,900),root=new THREE.Group();root.rotation.x=-Math.PI/2;sc.add(root);
+    sc.add(new THREE.HemisphereLight(0xffffff,0xa07890,.6));const k=new THREE.DirectionalLight(0xffffff,.68);k.position.set(-60,120,80);sc.add(k);const f=new THREE.DirectionalLight(0xffffff,.28);f.position.set(90,30,-60);sc.add(f);const u=new THREE.DirectionalLight(0xffffff,.3);u.position.set(0,-90,40);sc.add(u);
+    const V={yaw,pitch,ty:yaw,tp:pitch,dist,parts:{},shell:new THREE.MeshStandardMaterial({color:new THREE.Color(BLUE).convertSRGBToLinear(),roughness:.55,metalness:.02}),dirty:true,mid:9,tm:9,cx:0,cz:0,tx:0,tz:0,seen:true};
+    for(const n in PLACE){const m=(n==='tray'||n==='lid')?V.shell:new THREE.MeshStandardMaterial({color:new THREE.Color(MAT[n]).convertSRGBToLinear(),roughness:n==='screw'||n==='nut'?.35:.6,metalness:n==='screw'||n==='nut'?.55:0});
+      const cm=n==='cap'?PLACE.cap.map(()=>m.clone()):0;if(cm)V.caps=cm;
+      V.parts[n]={at:[0,0,0],to:[0,0,0],show:true,ms:PLACE[n].map((p,i)=>{const o=new THREE.Mesh(geo[n],cm?cm[i]:m);o.userData.p=p;root.add(o);return o})}}
+    const size=()=>{const w=cv.parentNode.clientWidth,h=cv.parentNode.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();V.dirty=true};
+    const ro=new ResizeObserver(size);ro.observe(cv.parentNode);size();
+    const io=new IntersectionObserver(e=>{V.seen=e[0].isIntersecting;V.dirty=true});io.observe(cv);
+    let d=null;cv.addEventListener('pointerdown',e=>{d=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(!d)return;V.ty-=(e.clientX-d[0])*.01;V.tp=Math.max(.1,Math.min(3,V.tp-(e.clientY-d[1])*.01));d=[e.clientX,e.clientY];V.dirty=true});['pointerup','pointercancel'].forEach(x=>cv.addEventListener(x,()=>d=null));
+    V.draw=()=>{const s=still?1:.14;let mv=0;const go=(a,b)=>{const c=b-a;mv+=Math.abs(c);return Math.abs(c)<.002?b:a+c*s};
+      V.yaw=go(V.yaw,V.ty);V.pitch=go(V.pitch,V.tp);V.mid=go(V.mid,V.tm);V.cx=go(V.cx,V.tx);V.cz=go(V.cz,V.tz);
+      for(const n in V.parts){const p=V.parts[n];p.at=p.at.map((v,i)=>go(v,p.to[i]));p.ms.forEach(o=>{o.visible=p.show;o.position.set(...o.userData.p.map((v,i)=>v+p.at[i]))})}
+      const D=V.dist*Math.max(1,1.35/cam.aspect);cam.position.set(V.cx+D*Math.sin(V.pitch)*Math.sin(V.yaw),V.mid+D*Math.cos(V.pitch),V.cz+D*Math.sin(V.pitch)*Math.cos(V.yaw));cam.lookAt(V.cx,V.mid,V.cz);r.render(sc,cam);if(V.after)V.after();V.dirty=mv>.004};
+    V.cam=cam;V.root=root;V.scene=sc;return V};
+  const H=make($('hero'),.62,.98,132),A=make($('asm'),.7,1,165),R=make($('ride'),-.72,1.02,430);views=[H,A,R];
+  /* labels, shown once the case is taken apart: part, name, link text, link, point on the part (mm) */
+  const TAGS=[
+  ['cap','Keycaps','Buy at Adafruit','https://www.adafruit.com/product/5737',[0,0,2]],
+  ['sw','Key switches','Buy at Adafruit','https://www.adafruit.com/product/5113',[0,0,1.5]],
+  ['screw','M2 screws','Buy at Bambu Lab','https://us.store.bambulab.com/products/m2-socket-head-cap-machine-screws-shcs',[0,0,1]],
+  ['lid','3D-printed lid','Download','#files',[-24,-3,13.2]],
+  ['board','ESP32-S3 board','Buy at RobotShop','https://www.robotshop.com/products/seeed-studio-xiao-esp32s3-2x-7-pin-header-unsoldered-w-antenna',[-19,0,1.5]],
+  ['batt','Battery (optional)','Buy at Adafruit','https://www.adafruit.com/product/1570',[4,0,3.5]],
+  ['tray','3D-printed tray','Download','#files',[-28,-9,5]],
+  ['nut','M2 nuts','Buy a kit','https://hackster.io/products/buy/73755',[0,0,0]]];
+  let openT=0;
+  const NS='http://www.w3.org/2000/svg';
+  /* list: [html, link or '', () => possible points in the scene, () => show it?] */
+  const label=(V,box,list)=>{const sv=document.createElementNS(NS,'svg');sv.setAttribute('aria-hidden','true');box.append(sv);
+    const tags=list.map(([h,u,pts,on])=>{const a=document.createElement(u?'a':'div');a.className='t';if(u){a.href=u;if(u[0]!=='#'){a.target='_blank';a.rel='noopener'}}a.innerHTML=h;box.append(a);const ln=document.createElementNS(NS,'line'),c=document.createElementNS(NS,'circle');c.setAttribute('r',4.5);sv.append(ln,c);return{pts,on,a,ln,c}});
+    V.after=()=>{const w=box.clientWidth,h=box.clientHeight,live=[],pad=+box.dataset.pad||0,gap=w<420?45:50;V.root.updateMatrixWorld();
+      for(const t of tags){const on=t.on();t.a.hidden=!on;t.ln.style.display=t.c.style.display=on?'':'none';if(!on)continue;
+        t.q=t.pts().map(p=>{p.project(V.cam);return[(p.x+1)*w/2,(1-p.y)*h/2]});t.x=t.q.reduce((a,b)=>a+b[0],0)/t.q.length;live.push(t)}
+      live.sort((a,b)=>a.x-b.x);const half=Math.ceil(live.length/2);
+      [live.slice(0,half),live.slice(half)].forEach((g,side)=>{if(!g.length)return;for(const t of g)t.at=t.q.reduce((a,b)=>(side?b[0]>a[0]:b[0]<a[0])?b:a);g.sort((a,b)=>a.at[1]-b.at[1]);
+        let y=-1e9,off=0;for(const t of g){t.y=Math.max(t.at[1],y+gap);y=t.y;off+=t.y-t.at[1]}
+        off/=g.length;for(const t of g)t.y-=off;
+        y=-1e9;for(const t of g){t.y=Math.max(t.y,y+gap,24);y=t.y}y=h-24+gap;for(const t of [...g].reverse()){t.y=Math.min(t.y,y-gap);y=t.y}
+        for(const t of g){const tw=t.a.offsetWidth,x=side?w-tw-pad:pad,L=t.ln;t.a.style.transform=`translate(${x}px,${t.y-t.a.offsetHeight/2}px)`;t.a.style.textAlign=side?'right':'left';
+          L.setAttribute('x1',side?x-6:x+tw+6);L.setAttribute('y1',t.y);L.setAttribute('x2',t.at[0]);L.setAttribute('y2',t.at[1]);t.c.setAttribute('cx',t.at[0]);t.c.setAttribute('cy',t.at[1])}})}};
+  label(H,$('tags'),TAGS.map(([k,n,l,u,p])=>[n+'<small>'+l.replace('Buy at ','<em>Buy at </em>')+'</small>',u,()=>H.parts[k].ms.map(o=>o.localToWorld(new THREE.Vector3(...p))),()=>openT>.4]));
+  /* right-hand road bar for the last step. x is the rider's right, y is up, -z is forward (mm). The remote lies flat on the inside of the hood at x = 0. */
+  const v3=(x,y,z)=>new THREE.Vector3(x,y,z),mat=(c,r)=>new THREE.MeshStandardMaterial({color:new THREE.Color(c).convertSRGBToLinear(),roughness:r}),FLAT=new THREE.Quaternion().setFromAxisAngle(v3(1,0,0),-Math.PI/2),ONBAR=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(v3(0,0,-1),v3(0,-1,0),v3(-1,0,0)));
+  const addBar=(V,box,on)=>{const bar=new THREE.Group();bar.visible=false;V.scene.add(bar);
+  const loft=(S,m,pw)=>{const P=[],I=[],n=40,c=new THREE.CatmullRomCurve3(S.map(s=>v3(s[0],s[1],s[2]))),W=new THREE.CatmullRomCurve3(S.map(s=>v3(s[3],s[4],0))),k=48;
+    for(let i=0;i<=k;i++){const u=i/k,o=c.getPoint(u),w=W.getPoint(u),t=c.getTangent(u),sx=v3(1,0,0),nm=v3(0,0,0).crossVectors(t,sx).normalize();sx.crossVectors(nm,t).normalize();
+      for(let j=0;j<n;j++){const a=j/n*2*Math.PI,C=Math.cos(a),D=Math.sin(a),q=x=>Math.sign(x)*Math.abs(x)**(2/pw);const p=o.clone().addScaledVector(sx,q(C)*w.x/2).addScaledVector(nm,q(D)*w.y/2);P.push(p.x,p.y,p.z)}}
+    for(let i=0;i<k;i++)for(let j=0;j<n;j++){const a=i*n+j,b=i*n+(j+1)%n;I.push(a,b,a+n,b,b+n,a+n)}
+    for(const [e,f] of [[0,1],[k,0]]){const p=c.getPoint(e/k),z=P.length/3;P.push(p.x,p.y,p.z);for(let j=0;j<n;j++){const a=e*n+j,b=e*n+(j+1)%n;f?I.push(z,b,a):I.push(z,a,b)}}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();m.side=THREE.DoubleSide;const o=new THREE.Mesh(g,m);bar.add(o);return o};
+  const tube=(p,r,m,cl)=>{if(!cl)for(const e of [p[0],p[p.length-1]]){const b=new THREE.Mesh(new THREE.SphereGeometry(r,24,16),m);b.position.set(...e);bar.add(b)}bar.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p.map(a=>v3(...a)),!!cl),160,r,18,!!cl),m))};
+  tube([[-175,-4,112],[-120,-4,112],[-60,-4,111],[-18,-4,104],[8,-5,84],[17,-6,56],[17,-8,25],[17,-14,-6],[17,-34,-28],[17,-66,-36],[17,-98,-24],[17,-120,6],[17,-127,42],[17,-128,92]],12,mat('#d6c8d0',.8));
+  loft([[17,-5,54,28,29],[17,-2,34,33,38],[17,0,8,34,43],[17,1,-20,34,45],[17,6,-42,34,50],[17,17,-57,31,46],[17,28,-66,24,30],[17,33,-70,8,10]],mat('#8d828a',.75),3.6);
+  loft([[17,14,-66,17,12],[17,-8,-77,18,9],[18,-38,-78,17,7],[21,-68,-70,16,6],[25,-94,-60,15,6],[27,-104,-55,8,4]],mat('#57505a',.4),3);
+  tube([[4,15,-7.4],[3,20.8,-6.9],[17,24.6,-7.6],[32,21,-7.6],[37,0,-7.6],[32,-21,-7.6],[17,-24.6,-7.6],[3,-20.8,-6.9],[-4,-15,-7.4],[-4,-15,-1.2],[-4,-15,5],[3,-20.8,6.4],[17,-24.6,6.8],[32,-21,6.8],[37,0,6.8],[32,21,6.8],[17,24.6,6.8],[3,20.8,6.4],[-4,15,5],[-4,15,-1.2]].map((p,i)=>i?p:[-4,15,-7.4]),1.7,mat('#ff3d86',.6),true);
+  V.bar=bar;V.qf=FLAT;V.qb=ONBAR;
+  label(V,box,[['Your thumb<small>presses here</small>','',()=>[v3(-23,2,-4)],on],['Rubber ring<small>around the hood</small>','',()=>[v3(12,24.8,6.8)],on],['<span><em>Brake and shift </em><i>lever</i></span><small>under your fingers</small>','',()=>[v3(19,-55,-76)],on],['To the stem','',()=>[v3(-140,-4,112)],on]])};
+  addBar(A,$('atags'),()=>cur===STEPS.length-1);addBar(R,$('rtags'),()=>true);
+  R.bar.visible=true;R.root.quaternion.copy(ONBAR);R.tm=R.mid=-26;R.tx=R.cx=-28;R.tz=R.cz=14;
+  $('ex').oninput=e=>{const t=e.target.value/100;openT=t;for(const n in EX)H.parts[n].to=[0,0,EX[n]*t];H.tm=9+9*t;H.dist=132+88*t;H.dirty=true};
+  $('cols').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('cols').children].forEach(x=>x.setAttribute('aria-pressed',x===b));views.forEach(v=>{v.shell.color.set(b.dataset.c).convertSRGBToLinear();v.dirty=true})};
+  $('ex').oninput({target:$('ex')});
+  const tick=()=>{for(const v of views)if(v.dirty&&v.seen)v.draw();requestAnimationFrame(tick)};tick();
+}catch(x){views=[]}
+if(!views.length)document.querySelectorAll('.stage,.ctl').forEach(e=>e.style.display='none');
+const step=i=>{cur=Math.max(0,Math.min(STEPS.length-1,i));STEPS.forEach((s,j)=>$('s'+j).setAttribute('aria-expanded',j===cur));$('prev').disabled=!cur;$('next').disabled=cur===STEPS.length-1;$('prev').style.opacity=cur?1:.4;$('next').style.opacity=cur<STEPS.length-1?1:.4;
+  const v=views[1];if(!v)return;const [,,m,c]=STEPS[cur];for(const n in v.parts){const p=v.parts[n],on=n in m;if(on&&!p.show)p.at=[m[n][0],m[n][1],m[n][2]+14];p.show=on;if(on)p.to=m[n]}
+  const B=cur===STEPS.length-1;v.bar.visible=B;v.root.quaternion.copy(B?v.qb:v.qf);v.tx=B?-28:0;v.tz=B?14:0;v.cx=v.tx;v.cz=v.tz;
+  [v.ty,v.tp]=c;v.tm=B?-26:cur===1?3:cur===2?15:cur===0||cur===3?16:11;v.dist=B?430:cur===1?78:cur===0||cur===3?158:140;v.dirty=true};
+const wear=l=>{look=l;root.dataset.look=l;const [,c,...keys]=LOOKS[l];[...$('cols').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));
+  views.forEach(v=>{v.shell.color.set(c).convertSRGBToLinear();v.caps.forEach((m,i)=>m.color.set(keys[i]).convertSRGBToLinear());v.dirty=true})};
+const text=()=>{root.dataset.font=pref.font;$('hl').textContent=WORDS[pref.words][1];$('sub').textContent=WORDS[pref.words][2]};
+for(const [k,o] of [['color',LOOKS],['font',FONTS],['words',WORDS]]){const e=$('p'+k);if(!e)continue;e.innerHTML=Object.keys(o).map(x=>`<option value="${x}">${Array.isArray(o[x])?o[x][0]:o[x]}</option>`).join('');e.value=pref[k];
+  e.onchange=()=>{pref[k]=e.value;k==='color'?wear(e.value):text();views.forEach(v=>v.dirty=true);try{localStorage.setItem('bianki-look2',JSON.stringify(pref))}catch(x){}}}
+text();document.fonts&&document.fonts.ready.then(()=>views.forEach(v=>v.dirty=true));wear(look);
+STEPS.forEach((s,i)=>$('s'+i).onclick=()=>step(i));$('prev').onclick=()=>step(cur-1);$('next').onclick=()=>step(cur+1);step(0);
+}</script>
+</body></html>
