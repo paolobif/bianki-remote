@@ -2,6 +2,8 @@
 
 A two-button remote for reviewing [Anki](https://apps.ankiweb.net) flashcards on a stationary bike. Print it, wire two switches and strap it beside your shifter.
 
+**Website and build guide:** https://paolobif.github.io/bianki-remote/
+
 ![The BiAnki remote](images/remote.png)
 
 **Status:** this version of the case hasn't been test-printed yet. Print the lid first and check that your switches click in.

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-look="canvas">
+<html lang="en" data-look="canvas" data-font="typewriter">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -179,7 +179,7 @@ const LOOKS={canvas:['Canvas','#d2521f','#f3ead7','#f3ead7'],white:['White','#dc
 const root=document.documentElement;
 const FONTS={clean:'Clean',typewriter:'Typewriter',groovy:'Groovy'};
 const WORDS={bike:['On your bike','Anki on your bike','A two-button remote for stationary bikes. Free to build.'],two:['Two buttons','Two buttons. That’s it.','A free-to-build Anki remote for stationary bikes.'],spin:['Spin','Study while you spin','The Anki remote you build yourself, for stationary bikes.']};
-const pref={color:'canvas',font:'clean',words:'bike'};if($('pcolor'))try{const l=JSON.parse(localStorage.getItem('bianki-look2')||'{}');for(const [k,o] of [['color',LOOKS],['font',FONTS],['words',WORDS]])if(Object.hasOwn(o,l[k]))pref[k]=l[k]}catch(e){}
+const pref={color:'canvas',font:'typewriter',words:'bike'};if($('pcolor'))try{const l=JSON.parse(localStorage.getItem('bianki-look2')||'{}');for(const [k,o] of [['color',LOOKS],['font',FONTS],['words',WORDS]])if(Object.hasOwn(o,l[k]))pref[k]=l[k]}catch(e){}
 let look=pref.color;root.dataset.look=look;
 const BLUE=LOOKS[look][1],COLS=[['Orange','#d2521f'],['Light gray','#dcdbd6'],['Teal','#1f7a75'],['Cobalt','#2f55e0'],['Black','#2b2b2b']];
 $('cols').innerHTML=COLS.map(([n,c],i)=>`<button type="button" title="${n}" aria-label="${n}" aria-pressed="${c===BLUE}" data-c="${c}"><i style="background:${c}"></i></button>`).join('');
